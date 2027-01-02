@@ -1,0 +1,6 @@
+// Outro SEMENTARA: lima makhluk, logo digambar di lapisan teks.
+import { episode, lerp, ease, bump, V3 } from './eng.mjs';
+export default (r) => episode(r, { data: { dur: 7, env: [], lines: [], rows: [] }, tail: 0, cast: [['zib', 'zib'], ['gumpo', 'gumpo'], ['bobble', 'bobble'], ['peep', 'peep'], ['munch', 'munch']], setup(H) {
+  const hop = (d, h = 0.5) => (u) => h * 2 * bump(d, d + 0.45, u), up = (x, z, d) => (u) => [x, lerp(-3.4, 0, ease(d, d + 0.35, u)) + 0.35 * bump(d + 0.25, d + 0.6, u), z];
+  return { shots: [[0, { bg: 'sofa', zib: { at: up(0.02, -0.75, 0.1), expr: 'smug', mod(T, u) { const k = ease(0.8, 1.1, u); H.hand(T, 1, lerp(0.6, 0.85, k), lerp(1.3, 2.5 + 0.1 * Math.sin(u * 8), k), 0.4, [0, 0, 0.1, 0]); } }, bobble: { at: up(-0.98, -0.25, 0.25), yaw: 0.2, expr: 'grin', mod(T, u) { T.pose.spin = 8; T.pose.hx = 0.08 * Math.sin(u * 7); } }, gumpo: { at: up(0.95, -0.15, 0.4), yaw: -0.2, expr: 'smug' }, peep: { at: up(-0.72, 0.95, 0.55), yaw: 0.15, expr: 'neutral' }, munch: { at: up(0.45, 1.05, 0.7), yaw: -0.1, expr: 'neutral', mod(T, u) { const k = u > 5.9 ? 1 - ease(6.35, 6.45, u) : Math.abs(Math.sin(u * 5)) * 0.5; T.mouth.clench = 0; T.mouth.up = 0.08 + 0.33 * k; T.mouth.dn = 0.1 + 0.4 * k; } }, cam: { look: [0, 2.35, 0], d: 9, h: (u) => 7.4 - 0.04 * u, pitch: 0.03, yaw: 0 } }]] };
+} });

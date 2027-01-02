@@ -1,0 +1,1 @@
+mkdir -p ~/w/node_modules/three; echo '{"name":"three","version":"0.0.0","type":"module","main":"index.js","exports":{".":"./index.js"}}' > ~/w/node_modules/three/package.json; echo "export * from '../../repo/shared/vendor/three.module.js';" > ~/w/node_modules/three/index.js

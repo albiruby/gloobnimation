@@ -1,0 +1,2 @@
+import { episode } from './eng.mjs';
+export default (r) => episode(r, { data: { dur: 9, env: [], lines: [] }, cast: [['zib', 'zib'], ['gumpo', 'gumpo'], ['bobble', 'bobble'], ['peep', 'peep'], ['munch', 'munch']], setup: () => ({ shots: ['sofa', 'win', 'door', 'shelf'].map((bg, i) => [i * 2, { bg, zib: { at: [-0.2, 0, -0.6] }, gumpo: { at: [0.9, 0, 0.2], yaw: -0.3 }, bobble: { at: [-1.2, 0, -0.2] }, peep: { at: [-0.9, 0, 0.9] }, munch: { at: [0.3, 0, 1.1] }, cam: { look: [0, 1.5, 0], d: 7, h: 6.4 } }]) }) });
